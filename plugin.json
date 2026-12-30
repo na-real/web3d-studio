@@ -1,0 +1,17 @@
+{
+  "name": "web3d-studio",
+  "displayName": "Web3D Studio",
+  "version": "1.0.0",
+  "description": "Transform basic websites into Awwwards-caliber 3D animated experiences with procedural studio lighting, WebGL centerpieces, scroll choreography, and tactile micro-interactions.",
+  "logo": "assets/logo.svg",
+  "homepage": "https://github.com/na-real/web3d-studio",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/na-real/web3d-studio.git"
+  },
+  "suggestedPrompts": [
+    "Upgrade my basic website into a 3D interactive experience using Web3D Studio",
+    "Generate a liquid-glass Three.js hero scene with obsidian-glass lighting",
+    "Audit my 3D website for 60fps performance and reduced-motion accessibility"
+  ]
+}

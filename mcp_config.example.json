@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "web3d-studio": {
+      "command": "node",
+      "args": [
+        "<PATH_TO_WEB3D_STUDIO>/mcp-server/index.mjs"
+      ]
+    }
+  }
+}

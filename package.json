@@ -1,0 +1,48 @@
+{
+  "name": "web3d-studio",
+  "version": "1.0.0",
+  "description": "Antigravity plugin and MCP server that transforms basic websites into Awwwards-caliber 3D animated experiences using Three.js, procedural studio lighting, and tactile micro-interactions.",
+  "type": "module",
+  "main": "./mcp-server/index.mjs",
+  "bin": {
+    "web3d-studio-mcp": "./mcp-server/index.mjs"
+  },
+  "files": [
+    "mcp-server/",
+    "rules/",
+    "skills/",
+    "assets/",
+    "scripts/",
+    "plugin.json",
+    "mcp_config.example.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node ./mcp-server/index.mjs",
+    "test": "node --test ./tests/mcp.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "antigravity",
+    "threejs",
+    "webgl",
+    "3d-website",
+    "animation",
+    "web-design"
+  ],
+  "author": "na-real",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/na-real/web3d-studio.git"
+  },
+  "homepage": "https://github.com/na-real/web3d-studio#readme",
+  "bugs": {
+    "url": "https://github.com/na-real/web3d-studio/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

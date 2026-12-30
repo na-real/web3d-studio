@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-audit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18, 20, 22]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Install dependencies from lockfile
+        run: npm ci
+
+      - name: Run MCP stdio integration tests
+        run: node --test ./tests/mcp.test.mjs
+
+      - name: Run npm security audit
+        run: npm audit --audit-level=moderate
+
+      - name: Verify npm package tarball contents
+        run: npm pack --dry-run
+
+      - name: Scan for personal absolute paths or secrets
+        run: |
+          if grep -rnE "(C:\\\\Users\\\\|/Users/|/home/|ghp_|npm_|sk-[A-Za-z0-9]{20,})" \
+            --exclude-dir=.git --exclude-dir=node_modules .; then
+            echo "Potential personal path or secret found!"
+            exit 1
+          fi
