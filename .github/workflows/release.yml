@@ -22,9 +22,9 @@ jobs:
           node-version: "22.14"
           cache: npm
 
-      - name: Ensure npm CLI >= 11.5.1 for OIDC Trusted Publishing
+      - name: Ensure npm CLI >= 11.15.0 for OIDC Trusted Publishing
         run: |
-          npm install -g npm@^11.5.1
+          npm install -g npm@^11.15.0
           node --version
           npm --version
 
@@ -55,6 +55,6 @@ jobs:
         if: steps.check_npm.outputs.published == 'true'
         run: echo "Skipping npm publish because this package version already exists on npm."
 
-      - name: Publish to npm (OIDC Trusted Publishing)
+      - name: Stage npm release (OIDC Trusted Publishing)
         if: steps.check_npm.outputs.published != 'true'
-        run: npm publish --provenance --access public --registry https://registry.npmjs.org
+        run: npm stage publish
